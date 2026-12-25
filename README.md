@@ -1,45 +1,30 @@
-# SiteVault foundation (working codename)
+# AI Website Platform
 
-An initial Next.js foundation for an AI website creation, visual editing, marketplace and managed-hosting platform.
-
-> **Brand status:** SiteVault is an internal working codename only. Public use is on hold pending trademark and domain clearance.
+An AI-assisted website marketplace and builder. Current product codename: SiteVault (brand clearance pending).
 
 ## Stack
+- Next.js App Router, React, TypeScript, Tailwind CSS
+- Supabase Auth + PostgreSQL + Row Level Security
+- Shared JSON site document intended to power AI and visual editing
+- Vercel for the control-plane application; isolated customer hosting is a separate phase
 
-- Next.js App Router + React + TypeScript
-- Tailwind CSS v4
-- Supabase Auth + Postgres (integration not yet configured)
-- OpenAI API (server-side integration planned)
-- Vercel for the control-plane application
-- Cloudflare Workers / R2 / Cloudflare for SaaS to be evaluated for customer-site delivery
+## Local setup
+1. Install Node.js 20+.
+2. Run `npm install`.
+3. Copy `.env.example` to `.env.local`.
+4. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the dedicated Supabase project.
+5. Run `npm run dev`.
 
-## Run locally
+## Current working features
+- Public landing page
+- Email/password signup and login through Supabase Auth
+- Email confirmation callback
+- Authenticated customer dashboard
+- Create and list customer-owned website projects
+- Database schema and RLS policies
 
-Requirements: a current Node.js LTS release and npm.
+## Not yet implemented
+AI generation/editing, drag-and-drop canvas, template checkout, verified payment webhooks, production website builds, isolated hosting, custom domain provisioning, subscriptions and admin moderation. Do not represent these as available until implemented and tested.
 
-```bash
-npm install
-cp .env.example .env.local
-npm run dev
-```
-
-Open http://localhost:3000.
-
-The homepage is an initial UI shell. Authentication, database, AI generation, visual editing, payments and customer-site publishing are **not implemented yet**.
-
-## Important architecture rule
-
-The marketplace control plane and customer website runtime must remain separate. Do not execute arbitrary AI-generated code inside the main marketplace application. Generate from a constrained site specification and approved component system; validate builds and isolate customer workloads before publishing.
-
-## Next implementation milestones
-
-1. Brand/domain clearance and final name.
-2. Create a dedicated GitHub repository and push this foundation.
-3. Configure Supabase project, Auth and secure migrations/RLS.
-4. Build marketplace catalogue and customer accounts.
-5. Define the versioned website schema and approved component registry.
-6. Build the visual editor and AI change pipeline against the same schema.
-7. Add isolated preview and deployment infrastructure.
-8. Add billing, hosting plans, custom domains and operational controls.
-
-See `docs/ARCHITECTURE.md` and `docs/IMPLEMENTATION_PLAN.md`.
+## Security
+Never expose Supabase service-role keys, AI keys, payment secrets or webhook secrets in browser code or Git. Customer website code must execute in an isolated hosting runtime, not inside the marketplace server.
